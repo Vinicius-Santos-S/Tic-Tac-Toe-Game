@@ -2,10 +2,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  /* border: 1px solid black; */
 }
 
 .app {
-  border: 1px solid black;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -16,6 +16,8 @@
 .app .container {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
 }
 
@@ -32,6 +34,7 @@
   height: 500px;
   width: 500px;
   z-index: 1;
+  gap: 10px;
 }
 
 .app .container .canvas {
@@ -42,7 +45,7 @@
   z-index: 2;
 }
 
-.app .container .board .row .cell {
+.app .container .board .cell {
   display: flex;
   height: 100%;
   width: 100%;
