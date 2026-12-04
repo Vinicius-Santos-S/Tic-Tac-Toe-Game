@@ -1,0 +1,51 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  border: 1px solid black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.app .container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app .container .board-container {
+  position: relative;
+}
+
+
+.app .container .board {
+  display: grid;
+  position: absolute;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  height: 500px;
+  width: 500px;
+  z-index: 1;
+}
+
+.app .container .canvas {
+  border: 2px solid #ff0000;
+  display: flex;
+  height: 500px;
+  width: 500px;
+  z-index: 2;
+}
+
+.app .container .board .row .cell {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  border: 1px solid #000;
+  cursor: pointer;
+}
