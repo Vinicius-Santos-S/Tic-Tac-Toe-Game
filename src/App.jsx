@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import './App.css'
 
 // Create a fresh 3x3 board whenever a new game starts
@@ -7,6 +8,11 @@ const createBoard = () => [
   [null, null, null],
   [null, null, null]
 ]
+
+const boardsize = {
+  height: 300,
+  width: 300
+}
 
 function App() {
   const [board, setBoard] = useState(createBoard)
@@ -19,11 +25,11 @@ function App() {
       return console.log('cant do that')
     }
     setCurrentPlayer(currentPlayer === 'X' ? 'O' : 'X')
-    const newBoard = board.map(row => [...row])
+    const newBoard = [...board]
     newBoard[columnIndex][cellIndex] = currentPlayer
     setBoard(newBoard)
 
-    const possibleWinner = checkWinnerOrTie()
+    let possibleWinner = checkWinnerOrTie()
     if (possibleWinner) {
       drawLine(possibleWinner)
     }
@@ -80,6 +86,7 @@ function App() {
       for (let j = 0; j < 3; j++) {
         if (board[i][j] === winner) {
           winnerPositions.push({ i, j })
+          console.log(`Winner position: (${i}, ${j})`)
         }
       }
     }
@@ -88,8 +95,8 @@ function App() {
     // it calculates the center of the cells where the winner's marks are located to draw the line through them
     let lineStartX = winnerPositions[0].j * (canvas.width / 3) + ((canvas.width / 3 / 2))
     let lineStartY = winnerPositions[0].i * (canvas.height / 3) + ((canvas.height / 3 / 2))
-    let lineEndX = winnerPositions[2].j * (canvas.width / 3) + ((canvas.width / 3 / 2))
-    let lineEndY = winnerPositions[2].i * (canvas.height / 3) + ((canvas.height / 3 / 2))
+    let lineEndX = winnerPositions[winnerPositions.length - 1].j * (canvas.width / 3) + ((canvas.width / 3 / 2))
+    let lineEndY = winnerPositions[winnerPositions.length - 1].i * (canvas.height / 3) + ((canvas.height / 3 / 2))
     let progress = 0;
 
     // Function to animate the drawing of the line
@@ -116,28 +123,54 @@ function App() {
   return (
     <div className="app">
       <div className="container">
-        <h1>Tic-Tac-Toe Game :3</h1>
-        <h1>
+        <h1 className="title">Tic-Tac-Toe Game :3</h1>
+        <h1 className="current-player">
           {checkWinnerOrTie() ? (checkWinnerOrTie() === 'Tie' ?
             "It's a tie!" :
             `Player ${checkWinnerOrTie()} wins!`) :
             `Current Player: ${currentPlayer}`}
         </h1>
-        <div className="reset-button" onClick={() => resetGame()}>
+        <motion.div 
+          className="reset-button" 
+          onClick={checkWinnerOrTie() ? () => resetGame() : null}
+          whileHover={{ scale: checkWinnerOrTie() ? 1.05 : 1 }}
+          whileTap={{ scale: 0.95 }}
+          animate={{ 
+            opacity: checkWinnerOrTie() ? 1 : 0.5,
+            cursor: checkWinnerOrTie() ? 'pointer' : 'auto'
+          }}
+        >
           Reset Game
-        </div>
+        </motion.div>
         <div className="board-container">
-          <div className="board">
+          <div 
+            className="board"
+            style={{
+              height: `${boardsize.height}px`,
+              width: `${boardsize.width}px`
+            }}
+          >
             {board.map((row, columnIndex) => (
               row.map((cell, cellIndex) => (
-                <div onClick={() => handleClick(columnIndex, cellIndex)} key={cellIndex} className="cell">
+                <motion.div 
+                  className="cell"
+                  key={cellIndex}
+                  onClick={() => handleClick(columnIndex, cellIndex)}
+
+                >
                   {cell}
-                </div>
+                </motion.div>
               ))
             ))
-            }
+          }
           </div>
-          <canvas className="canvas" />
+          <canvas 
+            className={"canvas" + (checkWinnerOrTie() ? " infront-board" : "")} 
+            style={{
+              height: `${boardsize.height}px`,
+              width: `${boardsize.width}px`
+            }}
+          />
         </div>
       </div>
     </div>
