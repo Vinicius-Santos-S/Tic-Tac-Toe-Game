@@ -35,7 +35,7 @@ function App() {
     let currentWinner = checkWinnerOrTie(newBoard)
     if(currentWinner.whoWin) {
       setWinner(currentWinner.whoWin)
-      drawLine(currentWinner.position)
+      currentWinner.whoWin &&  drawLine(currentWinner.position)
     }
     setMoves(moves + 1)
   }
@@ -123,9 +123,9 @@ function App() {
 
     // Defining the starting and ending positions of the line based on the winner's positions
     // it calculates the center of the cells where the winner's marks are located to draw the line through them
-    let lineStartX = position.start.x * (canvas.width / 3) + ((canvas.width / 3 / 2) - (ctx.lineWidth/16) )
+    let lineStartX = position.start.x * (canvas.width / 3) + ((canvas.width / 3 / 2) - (ctx.lineWidth/8) )
     let lineStartY = position.start.y * (canvas.height / 3) + ((canvas.height / 3 / 2))
-    let lineEndX = position.end.x * (canvas.width / 3) + ((canvas.width / 3 / 2) - (ctx.lineWidth/16))
+    let lineEndX = position.end.x * (canvas.width / 3) + ((canvas.width / 3 / 2) - (ctx.lineWidth/8))
     let lineEndY = position.end.y * (canvas.height / 3) + ((canvas.height / 3 / 2))
     let progress = 0;
 

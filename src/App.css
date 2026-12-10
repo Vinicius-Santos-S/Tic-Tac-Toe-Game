@@ -10,11 +10,9 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: 1px solid black;
 }
 
 .app {
-  /* background-color: var(--secondary-color); */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -29,6 +27,7 @@
 
 .app .container {
   display: flex;
+  gap: 20px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -81,7 +80,6 @@
 
 .app .container .board .cell {
   display: flex;
-  /* background-color: var(--secondary-color); */
   border: 3px solid var(--tertiary-color);
   justify-content: center;
   align-items: center; 
@@ -91,4 +89,5 @@
   font-family: "VT323", monospace;
   font-weight: 600;
   font-style: normal;
+  font-size: 60px;
 }
